@@ -22,8 +22,12 @@
 /*      Copyright (c) 2009 Hiroshi Chonan <chonan@pid0.org> */
 /*        All Rights Reserved   */
 
+using System;
+using System.Diagnostics;
 using System.Runtime.InteropServices;
+using System.Security.Cryptography.X509Certificates;
 using System.Text;
+using System.Windows.Forms;
 
 namespace OsolLiveUSB
 {
@@ -128,7 +132,7 @@ namespace OsolLiveUSB
         }
 
         private label myLabel;
-
+        
         private unsafe static void MemCopy(
             byte* dst,
             byte* src,
@@ -146,10 +150,14 @@ namespace OsolLiveUSB
             ushort current = 0x0000;
             byte[] curbuf = new byte[2];
 
+            fixed (byte* src = myLabel.byteStream)
             fixed (byte* src = myLabel.byteStream, dst = curbuf)
             {
                 for (int i = 0; i < sizeof(label) - 2; i += 2)
                 {
+                    IntPtr dst = Marshal.AllocHGlobal(2);
+                    RawIO.memcpy(dst, (IntPtr)(src + i), 2);
+                    current = (ushort)((Marshal.ReadByte(dst, 1) << 8) | Marshal.ReadByte(dst, 0));
                     MemCopy(dst, src + i, 2);
                     current = (ushort)((dst[1] << 8) | dst[0]);
                     cksum ^= current;
@@ -210,6 +218,7 @@ namespace OsolLiveUSB
 
             fixed (byte* src = myLabel.byteStream, dst = retBuf)
             {
+                RawIO.memcpy((IntPtr)dst, (IntPtr)src, sizeof(label));
                 MemCopy(dst, src, sizeof(label));
             }
             return retBuf;
@@ -242,6 +251,9 @@ namespace OsolLiveUSB
             // Copy Slice to Disklabel
             unsafe
             {
+                IntPtr dst = Marshal.AllocHGlobal(sizeof(slice));
+                IntPtr src = new IntPtr(sl.byteStream);
+                RawIO.memcpy(dst + (p_no * sizeof(slice)), src, sizeof(slice));
                 fixed (byte* dst = myLabel.v_slice)
                 {
                     MemCopy(dst + (p_no * sizeof(slice)), sl.byteStream, sizeof(slice));
