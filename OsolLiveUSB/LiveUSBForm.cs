@@ -33,16 +33,15 @@ namespace OsolLiveUSB
     {
         public void ChangelblImgFileText(String text)
         {
-            if(lblImgFile.InvokeRequired)
+            
+            Action chngLbl = new Action(() =>
             {
-                lblImgFile.Invoke(new Action(() => { 
-                lblImgFile.Text = text;
-                }));
-            }
+                this.lblImgFile.Text = text;
+            });
+            if (lblImgFile.InvokeRequired)
+                lblImgFile.Invoke(chngLbl);
             else
-            {
-                lblImgFile.Text = text;
-            }
+                chngLbl();
         }
 
         public LiveUSBForm()
@@ -54,29 +53,30 @@ namespace OsolLiveUSB
 
         public void AppendLog(string strAppend)
         {
-            if (this.logText.InvokeRequired)
+            Action apndLog = new Action(() =>
             {
-                this.logText.Invoke(new Action(() =>
-                {
                 this.logText.AppendText(strAppend);
                 this.logText.AppendText(Environment.NewLine);
-                }));
+            });
+            if (this.logText.InvokeRequired)
+            {
+                this.logText.Invoke(apndLog);
             }
             else
             {
-                this.logText.AppendText(strAppend);
-                this.logText.AppendText(Environment.NewLine);
+                apndLog();
             }
         }
         public void ChangecmbDrvSelectedIndex(int index)
         {
-            if(cmbDrv.InvokeRequired)
+            Action chngCmbDrv = new Action(() => { cmbDrv.SelectedIndex = index; });
+            if (cmbDrv.InvokeRequired)
             {
-                cmbDrv.Invoke(new Action(() => { cmbDrv.SelectedIndex = index; }));
+                cmbDrv.Invoke(chngCmbDrv);
             }
             else
             {
-                cmbDrv.SelectedIndex = index;
+                chngCmbDrv();
             }
         }
 
@@ -88,14 +88,11 @@ namespace OsolLiveUSB
             });
             if (cmbDrv.InvokeRequired)
             {
-                cmbDrv.Invoke(new Action(() =>
-                {
-                    cmbDrv.Enabled = enabled;
-                }));
+                cmbDrv.Invoke(chgCmbDrv);
             }
             else
             {
-                cmbDrv.Enabled = enabled;
+                chgCmbDrv();
             }
         }
 
@@ -103,17 +100,17 @@ namespace OsolLiveUSB
         {
             LiveUSB.arrDrv.Clear();
             LiveUSB.DetectUSBDrive();
-            if (cmbDrv.InvokeRequired)
+            Action rfrshDrv = new Action(() =>
             {
-                cmbDrv.Invoke(new Action(() =>
-                {
                 this.cmbDrv.Items.Clear();
                 this.cmbDrv.Items.AddRange(LiveUSB.arrDrv.ToArray());
-                }));
+            });
+            if (cmbDrv.InvokeRequired)
+            {
+                cmbDrv.Invoke(rfrshDrv);
             }
             else {
-                this.cmbDrv.Items.Clear();
-                this.cmbDrv.Items.AddRange(LiveUSB.arrDrv.ToArray()); 
+                rfrshDrv();
             }
 
             if ( cmbDrv.Items.Count > 0 ) {
@@ -136,16 +133,17 @@ namespace OsolLiveUSB
 
         private void ChangeButtonEnablement(Button b, bool flag)
         {
-            if(b.InvokeRequired)
-            {
-                b.Invoke(new Action(() =>
+            Action chngBtnEnbl = new Action(() =>
             {
                 b.Enabled = flag;
-                }));
+            });
+            if (b.InvokeRequired)
+            {
+                b.Invoke(chngBtnEnbl);
             }
             else
             {
-                b.Enabled = flag;
+                chngBtnEnbl();
             }
         }
 
@@ -248,49 +246,51 @@ namespace OsolLiveUSB
 
         private void SetpgbWrtValue(int value)
         {
-            if(pgbWrt.InvokeRequired)
-            {
-                pgbWrt.Invoke(new Action(() =>
+            Action SetpgbWrtValue = new Action(() =>
             {
                 this.pgbWrt.Value = value;
-                }));
+            });
+            if (pgbWrt.InvokeRequired)
+            {
+                pgbWrt.Invoke(SetpgbWrtValue);
             }
             else
             {
-                this.pgbWrt.Value = value;
+                SetpgbWrtValue();
             }
         }
 
         private void ChangelblSym(String text)
         {
-            if(lblSym.InvokeRequired)
-            {
-                lblSym.Invoke(new Action(() =>
+            Action chngLblSym = new Action(() =>
             {
                 lblSym.Text = text;
-                }));
+            });
+            if (lblSym.InvokeRequired)
+            {
+                lblSym.Invoke(chngLblSym);
             }
             else
             {
-                lblSym.Text = text;
+                chngLblSym();
             }
         }
 
 
         private void SetMinMaxOnpgbWrt(int mbmax)
         {
-            if(pgbWrt.InvokeRequired)
-            {
-                pgbWrt.Invoke(new Action(() =>
+            Action setMinMaxOnpgWrt = new Action(() =>
             {
                 this.pgbWrt.Minimum = 0;
                 this.pgbWrt.Maximum = mbmax;
-                }));
+            });
+            if (pgbWrt.InvokeRequired)
+            {
+                pgbWrt.Invoke(setMinMaxOnpgWrt);
             }
             else
             {
-                this.pgbWrt.Minimum = 0;
-                this.pgbWrt.Maximum = mbmax;
+                setMinMaxOnpgWrt();
             }
         }
         private void DoWrite()
@@ -350,16 +350,17 @@ namespace OsolLiveUSB
 
         private void ChangellblWebLinkVisited(bool visited)
         {
-            if (llblWeb.InvokeRequired)
-            {
-                llblWeb.Invoke(new Action(() =>
+            Action chngLblWebLnkVistd = new Action(() =>
             {
                 llblWeb.LinkVisited = visited;
-                }));
+            });
+            if (llblWeb.InvokeRequired)
+            {
+                llblWeb.Invoke(chngLblWebLnkVistd);
             }
             else
             {
-                llblWeb.LinkVisited = visited;
+                chngLblWebLnkVistd();
             }
         }
         private void llblWeb_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
