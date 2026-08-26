@@ -100,6 +100,11 @@ namespace OsolLiveUSB
         {
             byte[] stage1 = ReadStageFileFromResourceStream("OsolLiveUSB.Resources.stage1.gz");
 
+            // Read Stagge1 image from manifest resource
+            System.Reflection.Assembly assembly = System.Reflection.Assembly.GetEntryAssembly();
+            Stream Stage1GZStream = assembly.GetManifestResourceStream("OsolLiveUSB.Resources.stage1.gz");
+            GZipStream Stage1Stream = new GZipStream(
+            Stage1GZStream, CompressionMode.Decompress, false);
             Stage1Stream.Read(stage1, 0, BytePerSector);
 
             Mbr myMBR = new Mbr(stage1);
