@@ -57,7 +57,7 @@ namespace OsolLiveUSB
             bool result;
             uint outlen;
             long length = default;
-            
+
             IntPtr hDrv = RawIO.CreateFile(
                 devname,
                 (uint) RawIO.DesiredAccess.GENERIC_READ,

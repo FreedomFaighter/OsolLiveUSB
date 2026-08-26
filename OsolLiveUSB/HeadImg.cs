@@ -100,6 +100,8 @@ namespace OsolLiveUSB
         {
             byte[] stage1 = ReadStageFileFromResourceStream("OsolLiveUSB.Resources.stage1.gz");
 
+            Stage1Stream.Read(stage1, 0, BytePerSector);
+
             Mbr myMBR = new Mbr(stage1);
 
             myMBR.SetPartition(
