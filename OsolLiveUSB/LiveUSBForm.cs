@@ -36,7 +36,7 @@ namespace OsolLiveUSB
             if(lblImgFile.InvokeRequired)
             {
                 lblImgFile.Invoke(new Action(() => { 
-                    lblImgFile.Text = text;
+                lblImgFile.Text = text;
                 }));
             }
             else
@@ -58,8 +58,8 @@ namespace OsolLiveUSB
             {
                 this.logText.Invoke(new Action(() =>
                 {
-                    this.logText.AppendText(strAppend);
-                    this.logText.AppendText(Environment.NewLine);
+                this.logText.AppendText(strAppend);
+                this.logText.AppendText(Environment.NewLine);
                 }));
             }
             else
@@ -82,6 +82,10 @@ namespace OsolLiveUSB
 
         private void ChangecmbDrvEnabled(bool  enabled)
         {
+            Action chgCmbDrv = new Action(() =>
+            {
+                cmbDrv.Enabled = enabled;
+            });
             if (cmbDrv.InvokeRequired)
             {
                 cmbDrv.Invoke(new Action(() =>
@@ -103,8 +107,8 @@ namespace OsolLiveUSB
             {
                 cmbDrv.Invoke(new Action(() =>
                 {
-                    this.cmbDrv.Items.Clear();
-                    this.cmbDrv.Items.AddRange(LiveUSB.arrDrv.ToArray());
+                this.cmbDrv.Items.Clear();
+                this.cmbDrv.Items.AddRange(LiveUSB.arrDrv.ToArray());
                 }));
             }
             else {
@@ -135,8 +139,8 @@ namespace OsolLiveUSB
             if(b.InvokeRequired)
             {
                 b.Invoke(new Action(() =>
-                {
-                    b.Enabled = flag;
+            {
+                b.Enabled = flag;
                 }));
             }
             else
@@ -247,8 +251,8 @@ namespace OsolLiveUSB
             if(pgbWrt.InvokeRequired)
             {
                 pgbWrt.Invoke(new Action(() =>
-                {
-                    this.pgbWrt.Value = value;
+            {
+                this.pgbWrt.Value = value;
                 }));
             }
             else
@@ -262,8 +266,8 @@ namespace OsolLiveUSB
             if(lblSym.InvokeRequired)
             {
                 lblSym.Invoke(new Action(() =>
-                {
-                    lblSym.Text = text;
+            {
+                lblSym.Text = text;
                 }));
             }
             else
@@ -278,9 +282,9 @@ namespace OsolLiveUSB
             if(pgbWrt.InvokeRequired)
             {
                 pgbWrt.Invoke(new Action(() =>
-                {
-                    this.pgbWrt.Minimum = 0;
-                    this.pgbWrt.Maximum = mbmax;
+            {
+                this.pgbWrt.Minimum = 0;
+                this.pgbWrt.Maximum = mbmax;
                 }));
             }
             else
@@ -349,8 +353,8 @@ namespace OsolLiveUSB
             if (llblWeb.InvokeRequired)
             {
                 llblWeb.Invoke(new Action(() =>
-                {
-                    llblWeb.LinkVisited = visited;
+            {
+                llblWeb.LinkVisited = visited;
                 }));
             }
             else

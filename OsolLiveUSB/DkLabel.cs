@@ -132,7 +132,7 @@ namespace OsolLiveUSB
         }
 
         private label myLabel;
-        
+
         private unsafe static void MemCopy(
             byte* dst,
             byte* src,
@@ -149,17 +149,13 @@ namespace OsolLiveUSB
             ushort cksum = 0x0000;
             ushort current = 0x0000;
             byte[] curbuf = new byte[2];
-
             fixed (byte* src = myLabel.byteStream)
-            fixed (byte* src = myLabel.byteStream, dst = curbuf)
             {
+                IntPtr dst = Marshal.AllocHGlobal(2);
                 for (int i = 0; i < sizeof(label) - 2; i += 2)
                 {
-                    IntPtr dst = Marshal.AllocHGlobal(2);
                     RawIO.memcpy(dst, (IntPtr)(src + i), 2);
                     current = (ushort)((Marshal.ReadByte(dst, 1) << 8) | Marshal.ReadByte(dst, 0));
-                    MemCopy(dst, src + i, 2);
-                    current = (ushort)((dst[1] << 8) | dst[0]);
                     cksum ^= current;
                 }
             }
@@ -254,10 +250,6 @@ namespace OsolLiveUSB
                 IntPtr dst = Marshal.AllocHGlobal(sizeof(slice));
                 IntPtr src = new IntPtr(sl.byteStream);
                 RawIO.memcpy(dst + (p_no * sizeof(slice)), src, sizeof(slice));
-                fixed (byte* dst = myLabel.v_slice)
-                {
-                    MemCopy(dst + (p_no * sizeof(slice)), sl.byteStream, sizeof(slice));
-                }
             }
             // Calc checksum again
             this.calcCksum();
@@ -275,7 +267,7 @@ namespace OsolLiveUSB
             {
                 fixed (byte* dst = myLabel.v_asciilabel, src = buf)
                 {
-                    MemCopy(dst, src, 128);
+                    RawIO.memcpy((IntPtr)dst, (IntPtr)src, 128);
                 }
             }
             // Calc checksum again
