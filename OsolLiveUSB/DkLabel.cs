@@ -132,7 +132,7 @@ namespace OsolLiveUSB
         }
 
         private label myLabel;
-        
+
         private unsafe static void MemCopy(
             byte* dst,
             byte* src,
